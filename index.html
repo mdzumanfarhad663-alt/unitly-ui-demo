@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unitly · Student experience demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{--brand:#0B4DA2;--ink:#10233F;--muted:#5A6B85;--line:#E3E8F0;--bg:#F4F6FA;--soft:#DCE6F5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--brand)}
+h1,h2{font-family:'Space Grotesk',sans-serif}
+.screen{display:none;min-height:100vh}
+.screen.on{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:10px;background:var(--brand);color:#fff;font-weight:600;text-decoration:none;border:0;font-size:15px;cursor:pointer;font-family:inherit}
+.card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 20px rgba(16,35,63,.06)}
+.top{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;gap:16px;flex-wrap:wrap}
+.logo{width:38px;height:38px;border-radius:9px;background:var(--brand);color:#fff;font:700 14px 'Space Grotesk';display:flex;align-items:center;justify-content:center}
+.nav{display:flex;gap:24px;font-weight:500}
+.nav a{color:var(--muted);text-decoration:none}.nav a.cur{color:var(--brand);border-bottom:2px solid var(--brand);padding-bottom:4px}
+.wrap{max-width:1200px;margin:0 auto;padding:36px 32px}
+.bar{height:8px;border-radius:4px;background:var(--line)}.bar>div{height:8px;border-radius:4px;background:var(--brand)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.chip{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+.muted{color:var(--muted)}
+.banner{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;display:flex;gap:14px;align-items:center;z-index:9}
+.banner button{background:none;border:1px solid #3A5170;color:#fff;border-radius:999px;padding:4px 10px;cursor:pointer;font:inherit}
+.swatch{width:18px;height:18px;border-radius:50%;border:2px solid #fff;cursor:pointer;padding:0}
+@media(max-width:800px){.login{flex-direction:column}.grid3{grid-template-columns:1fr}.course{grid-template-columns:1fr!important}.lesson{flex-direction:column}.lesson aside{width:auto!important}.hero{flex-direction:column;align-items:stretch!important}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section class="screen on" id="login">
+  <div class="login" style="display:flex;min-height:100vh">
+    <div style="flex:1;background:var(--brand);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between;gap:40px">
+      <div style="display:flex;align-items:center;gap:12px"><div class="logo" style="background:#fff;color:var(--brand);width:52px;height:52px">RTO</div><b>[Your RTO name]</b></div>
+      <div style="max-width:460px"><h1 style="font-size:46px;margin:0 0 16px;line-height:1.1">Your training, one place.</h1><p style="font-size:18px;color:#DCE6F5;margin:0">Watch your lessons, complete your quizzes and download your certificate, on any device.</p></div>
+      <small style="color:#C9D7EE">Powered by Unitly</small>
+    </div>
+    <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:40px">
+      <form class="card" style="width:100%;max-width:400px;display:flex;flex-direction:column;gap:16px" onsubmit="go('dash');return false">
+        <h2 style="margin:0">Log in</h2>
+        <p class="muted" style="margin:0">Use the email your training provider enrolled you with.</p>
+        <label style="display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px">Email<input type="email" value="student@example.com" style="height:48px;border:1px solid #C8D2E1;border-radius:10px;padding:0 14px;font:inherit"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px">Password<input type="password" value="demo1234" style="height:48px;border:1px solid #C8D2E1;border-radius:10px;padding:0 14px;font:inherit"></label>
+        <button class="btn" type="submit">Log in</button>
+        <a href="#" style="text-align:center;font-size:14px">Forgot your password?</a>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="screen" id="dash">
+  <header class="top"><div style="display:flex;align-items:center;gap:10px"><div class="logo">RTO</div><b>[Your RTO name]</b></div>
+    <nav class="nav"><a href="#" class="cur" onclick="go('dash');return false">My learning</a><a href="#" onclick="go('assess');return false">My assessments</a><a href="#" onclick="go('assess');return false">Certificates</a></nav>
+    <a href="#" onclick="go('login');return false" style="text-decoration:none;font-size:14px">Log out</a></header>
+  <div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+    <div><h1 style="margin:0 0 6px;font-size:32px">Welcome back, Alex</h1><p class="muted" style="margin:0">Pick up where you left off.</p></div>
+    <div class="card hero" style="display:flex;gap:24px;align-items:center">
+      <div style="width:280px;height:160px;border-radius:12px;background:#1F3B5C;flex:0 0 auto"></div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:10px">
+        <span style="font-size:13px;font-weight:600;color:var(--brand);letter-spacing:.06em">HYBRID · PRE-STUDY</span>
+        <h2 style="margin:0;font-size:26px">4WD Training</h2>
+        <div style="display:flex;gap:12px;align-items:center"><div class="bar" style="flex:1"><div style="width:42%"></div></div><b>42%</b></div>
+        <div class="muted" style="display:flex;gap:24px;flex-wrap:wrap;font-size:14px"><span>Next: Topic 3.2 · Free-wheeling hubs</span><span>Practical day: 11 Dec 2026</span><span>Access ends: 11 Dec 2026</span></div>
+      </div>
+      <button class="btn" onclick="go('course')">Continue</button>
+    </div>
+    <div class="grid3">
+      <div class="card"><div class="muted" style="font-size:14px">Lessons complete</div><div style="font-size:30px;font-weight:700">5 of 12</div></div>
+      <div class="card"><div class="muted" style="font-size:14px">Quizzes submitted</div><div style="font-size:30px;font-weight:700">4 of 12</div></div>
+      <div class="card"><div class="muted" style="font-size:14px">Days until practical</div><div style="font-size:30px;font-weight:700">9</div></div>
+    </div>
+    <div style="background:#FFF7E8;border:1px solid #F2D9A6;border-radius:14px;padding:18px 22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span><b>Reminder:</b> finish your pre-study before 11 Dec, or your booking moves to the next session.</span><a href="#" onclick="go('course');return false" style="font-weight:600">View lessons</a></div>
+  </div>
+</section>
+
+<!-- COURSE -->
+<section class="screen" id="course">
+  <header class="top"><a href="#" onclick="go('dash');return false" style="text-decoration:none;font-weight:600">← My learning</a><b>4WD Training</b><span class="muted" style="font-size:14px">42% complete</span></header>
+  <div class="wrap course" style="display:grid;grid-template-columns:2fr 1fr;gap:24px">
+    <div style="display:flex;flex-direction:column;gap:14px" id="lessons"><h1 style="margin:0;font-size:28px">Lessons</h1></div>
+    <aside style="display:flex;flex-direction:column;gap:16px">
+      <div class="card" style="background:var(--brand);color:#fff;display:flex;flex-direction:column;gap:10px">
+        <span style="font-size:13px;color:#C9D7EE;font-weight:600;letter-spacing:.06em">UP NEXT</span>
+        <b style="font-size:20px">Topic 3.2 · Free-wheeling hubs</b><span style="color:#DCE6F5;font-size:14px">Video · 4 min</span>
+        <button class="btn" style="background:#fff;color:var(--brand)" onclick="go('lesson')">Resume lesson</button>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:8px"><b>Your practical day</b><span>11 December 2026, 8:00 am</span><span class="muted">[Venue address]</span><span class="muted">Bring safety boots.</span></div>
+    </aside>
+  </div>
+</section>
+
+<!-- LESSON -->
+<section class="screen" id="lesson">
+  <div class="lesson" style="display:flex;min-height:100vh">
+    <aside style="width:290px;background:#fff;border-right:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:8px">
+      <a href="#" onclick="go('course');return false" style="text-decoration:none;font-weight:600;font-size:14px;margin-bottom:10px">← Back to course</a>
+      <span class="muted" style="font-size:13px;font-weight:600;letter-spacing:.06em">LESSON 3</span>
+      <div id="topics"></div>
+    </aside>
+    <main style="flex:1;padding:32px;display:flex;flex-direction:column;gap:16px;max-width:1000px">
+      <div class="muted" style="font-size:14px">4WD Training › Lesson 3</div>
+      <h1 style="margin:0;font-size:28px">Topic 3.2 · Free-wheeling hubs</h1>
+      <div style="aspect-ratio:16/9;border-radius:16px;background:#10233F;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:20px">
+        <span style="font-size:13px;color:#9FB3D1">[Vimeo video]</span>
+        <div><div class="bar" style="background:#3A5170"><div id="vbar" style="width:38%;background:#fff"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:#C9D7EE;margin-top:8px"><span id="vtime">1:32 / 4:02</span><span>Skipping ahead is off for this lesson</span></div></div>
+      </div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div><b id="wtxt">Watched 38%</b><div class="muted" style="font-size:14px">Watch to the end to unlock Topic 3.3. It opens automatically.</div></div>
+        <button class="btn" id="simbtn" onclick="finish()">Simulate: watch to end</button>
+      </div>
+      <div id="countdown" class="card" style="display:none;text-align:center;gap:12px"><b>Completed ✓ — Next: Topic 3.3 in <span id="cd">3</span>s</b></div>
+    </main>
+  </div>
+</section>
+
+<!-- ASSESSMENTS -->
+<section class="screen" id="assess">
+  <header class="top"><div style="display:flex;align-items:center;gap:10px"><div class="logo">RTO</div><b>[Your RTO name]</b></div>
+    <nav class="nav"><a href="#" onclick="go('dash');return false">My learning</a><a href="#" class="cur">My assessments</a></nav><span></span></header>
+  <div class="wrap" style="display:flex;flex-direction:column;gap:16px">
+    <h1 style="margin:0;font-size:30px">My assessments</h1>
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><b>Work Safely · Assessment Task 1</b><div class="muted" style="font-size:14px">Attempt 1 · Submitted 20 Nov</div></div><span class="chip" style="background:#E3F4EA;color:#166534">Satisfactory</span></div>
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><b>Work Safely · Assessment Task 2</b><div class="muted" style="font-size:14px">Feedback ready · please resubmit</div></div><span class="chip" style="background:#FFF1E6;color:#9A3412">Resubmission required</span></div>
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><b>Certificate · 4WD Training</b><div class="muted" style="font-size:14px">UC-1-2026-00001 · issued 26 Nov</div></div><button class="btn">Download</button></div>
+  </div>
+</section>
+
+<div class="banner">Demo · click through the screens
+  <button onclick="go('login')">Login</button><button onclick="go('dash')">Dashboard</button><button onclick="go('course')">Course</button><button onclick="go('lesson')">Lesson</button><button onclick="go('assess')">Assessments</button>
+  <span style="display:flex;gap:6px" aria-label="RTO colour"><button class="swatch" style="background:#0B4DA2" onclick="tint('#0B4DA2')" aria-label="Blue"></button><button class="swatch" style="background:#0F766E" onclick="tint('#0F766E')" aria-label="Teal"></button><button class="swatch" style="background:#B45309" onclick="tint('#B45309')" aria-label="Orange"></button><button class="swatch" style="background:#6D28D9" onclick="tint('#6D28D9')" aria-label="Purple"></button></span>
+</div>
+
+<script>
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
+function tint(c){document.documentElement.style.setProperty('--brand',c)}
+const L=[['Lesson 1 · Before you drive','100%','4 videos · quiz submitted','Complete','#E3F4EA','#166534'],['Lesson 2 · Understanding the 4WD system','100%','4 videos · quiz submitted','Complete','#E3F4EA','#166534'],['Lesson 3 · Engaging four-wheel drive','40%','2 of 4 videos · quiz locked','In progress','#DCE6F5','#0B4DA2'],['Lesson 4 · Tyres','0%','Unlocks after Lesson 3 quiz','Locked','#EEF1F5','#5A6B85'],['Lesson 5 · Recovery basics','0%','Unlocks after Lesson 4 quiz','Locked','#EEF1F5','#5A6B85']];
+document.getElementById('lessons').insertAdjacentHTML('beforeend',L.map(l=>`<div class="card" style="padding:18px 22px;display:flex;flex-direction:column;gap:10px;cursor:${l[3]=='Locked'?'default':'pointer'}" ${l[3]=='In progress'?'onclick="go(\'lesson\')"':''}><div style="display:flex;justify-content:space-between;gap:10px"><b>${l[0]}</b><span class="chip" style="background:${l[4]};color:${l[5]}">${l[3]}</span></div><div class="bar"><div style="width:${l[1]}"></div></div><span class="muted" style="font-size:14px">${l[2]}</span></div>`).join(''));
+let T=[['3.1 Transfer cases','done'],['3.2 Free-wheeling hubs','now'],['3.3 Transmission winds','lock'],['3.4 Diff locks','lock'],['Lesson 3 quiz','lock']];
+function drawTopics(){document.getElementById('topics').innerHTML=T.map(t=>{const s={done:['#fff','#10233F',400,'#16A34A','✓'],now:['var(--soft)','var(--brand)',700,'var(--brand)','▶'],lock:['#fff','#5A6B85',400,'#C8D2E1','🔒']}[t[1]];return `<div style="display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:${s[0]};color:${s[1]};font-weight:${s[2]};font-size:14px;margin-bottom:6px"><span style="width:22px;height:22px;border-radius:50%;background:${s[3]};color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center">${t[1]=='lock'?'':s[4]}</span>${t[0]}</div>`}).join('')}
+drawTopics();
+function finish(){document.getElementById('vbar').style.width='100%';document.getElementById('vtime').textContent='4:02 / 4:02';document.getElementById('wtxt').textContent='Watched 100% · Completed';T[1][1]='done';T[2][1]='now';drawTopics();const c=document.getElementById('countdown');c.style.display='block';let n=3;document.getElementById('cd').textContent=n;const i=setInterval(()=>{n--;document.getElementById('cd').textContent=n;if(n<=0){clearInterval(i);c.style.display='none';document.querySelector('#lesson h1').textContent='Topic 3.3 · Transmission winds';document.getElementById('vbar').style.width='0%';document.getElementById('vtime').textContent='0:00 / 3:40';document.getElementById('wtxt').textContent='Watched 0%'}},1000)}
+</script>
+</body>
+</html>
